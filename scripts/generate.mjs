@@ -112,6 +112,17 @@ function transformHtml(html, pageUrl) {
     if (src.includes("wp-json")) $(el).remove();
   });
 
+  // Drop the raw GTM loader: the live site only runs it after the (JS-driven,
+  // never migrated) cookie consent banner is accepted, but a static mirror
+  // captures whatever state the crawling browser was in - here, apparently
+  // already consented - so this inline script would otherwise fire
+  // unconditionally for every visitor with no consent asked at all.
+  // components/CookieConsentBanner.tsx re-injects it, gated on consent.
+  $("script").each((_, el) => {
+    const code = $(el).html() || "";
+    if (code.includes("googletagmanager.com/gtm.js")) $(el).remove();
+  });
+
   // Lazy-loaded images: resolve the real URL (data-src/data-lazy-src/data-litespeed-src)
   // directly into src/srcset so the page renders without relying on lazyload JS.
   $("img, source").each((_, el) => {

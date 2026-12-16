@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import OrganizationJsonLd from "@/components/OrganizationJsonLd";
 import OffcanvasPanelController from "@/components/OffcanvasPanelController";
+import CookieConsentBanner from "@/components/CookieConsentBanner";
 import { SITE_URL } from "@/lib/site-url";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <OrganizationJsonLd />
         <OffcanvasPanelController />
+        <CookieConsentBanner />
         {children}
       </body>
     </html>

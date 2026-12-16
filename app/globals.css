@@ -302,3 +302,64 @@
     justify-content: center !important;
   }
 }
+
+/* Cookie consent banner (components/CookieConsentBanner.tsx). The original
+   Blocksy plugin loaded this component's real CSS from a WordPress-generated
+   URL at runtime (ct_localizations.dynamic_styles.cookie_notification),
+   which was never captured in the static mirror - this is a from-scratch
+   equivalent, not a migrated rule, since nothing existed to migrate. */
+.cookie-notification {
+  position: fixed;
+  z-index: 999998;
+  left: 20px;
+  bottom: 20px;
+  max-width: 400px;
+  background-color: #f7f7f7;
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.cookie-notification .container {
+  padding: 20px;
+}
+
+.cookie-notification .ct-cookies-content p {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #020404;
+}
+
+.cookie-notification .ct-button-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cookie-notification .ct-button {
+  border: none;
+  border-radius: 4px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cookie-notification .ct-cookies-accept-button {
+  background-color: #304ba7;
+  color: #fff;
+}
+
+.cookie-notification .ct-cookies-decline-button {
+  background-color: rgba(224, 229, 235, 0.6);
+  color: #020404;
+}
+
+@media (max-width: 689.98px) {
+  .cookie-notification {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    max-width: none;
+  }
+}
