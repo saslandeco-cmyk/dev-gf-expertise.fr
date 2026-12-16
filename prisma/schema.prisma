@@ -58,3 +58,20 @@ model Page {
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 }
+
+// Submissions from the public contact form (every page that embeds the
+// WPForms widget posts here - see app/api/contact/route.ts). The form's own
+// JS never runs (same dead "litespeed/javascript" issue as elsewhere on this
+// site), so this is a plain HTML form POST, not an AJAX enhancement.
+model ContactSubmission {
+  id         String   @id @default(cuid())
+  firstName  String
+  lastName   String
+  phone      String
+  email      String
+  postalCode String
+  topics     String[]
+  message    String?
+  pageUrl    String?
+  createdAt  DateTime @default(now())
+}
