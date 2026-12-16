@@ -247,3 +247,17 @@
     margin-left: 0 !important;
   }
 }
+
+/* expert-en-immobilier page: this Elementor container has 0% side padding
+   at every breakpoint, so its content touches the screen edges on phones.
+   Mobile-only override, matching the site's established mobile breakpoint -
+   tablet and desktop keep the original 0%. !important because our
+   stylesheet loads before the migrated wp-content bundle, so equal
+   specificity would otherwise let that unconditional (non-media-scoped)
+   rule win on document order alone. */
+@media (max-width: 689.98px) {
+  .elementor-572 .elementor-element.elementor-element-e505da0 {
+    --padding-left: 5% !important;
+    --padding-right: 5% !important;
+  }
+}
