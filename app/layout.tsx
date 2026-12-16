@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import OrganizationJsonLd from "@/components/OrganizationJsonLd";
 import OffcanvasPanelController from "@/components/OffcanvasPanelController";
@@ -21,6 +22,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <OffcanvasPanelController />
         <CookieConsentBanner />
         {children}
+        {/* Powers the Google-reviews carousel (markup already in
+            content/{__home__,contact,expert-en-batiment,expert-en-batiment-landes-pays-basque-bordeaux-sud}/body.html
+            as a <pre class="ti-widget">) - this official Trustindex loader
+            was present on the live site but got stripped along with every
+            other script during migration, leaving the widget's container
+            collapsed/invisible. It's a no-op on pages without a .ti-widget
+            element, so loading it site-wide is harmless. */}
+        <Script src="https://cdn.trustindex.io/loader.js" strategy="lazyOnload" />
       </body>
     </html>
   );
