@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import OrganizationJsonLd from "@/components/OrganizationJsonLd";
+import OffcanvasPanelController from "@/components/OffcanvasPanelController";
 import { SITE_URL } from "@/lib/site-url";
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="fr">
       <body>
         <OrganizationJsonLd />
+        <OffcanvasPanelController />
         {children}
       </body>
     </html>
