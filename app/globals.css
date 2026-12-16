@@ -287,3 +287,17 @@
     --container-widget-width: 100% !important;
   }
 }
+
+/* Header top row (logo / menu trigger / socials): the three columns are
+   each a full-height box (grid for start/end, flex for middle) but don't
+   center their own content, so the logo and especially the two-row social
+   icons block sit top/start-aligned inside their box instead of in the
+   middle. Mobile-only - forcing flex+center here doesn't touch desktop's
+   layout, which already reads fine spread across the full header width. */
+@media (max-width: 689.98px) {
+  [data-row="top"][data-column-set="3"] .ct-container-fluid > [data-column] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
