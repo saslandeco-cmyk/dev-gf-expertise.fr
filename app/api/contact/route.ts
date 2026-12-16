@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 // content/__home__, etc.) posts its plain HTML <form> here directly - see
 // scripts/_tmp-wire-contact-form.mjs history / the form's `action`
 // attribute. No client JS is involved; this must work with JS disabled.
-const NOTIFY_TO = "gauthier.gfexpertise@gmail.com";
+const NOTIFY_TO = "maintenance.landeco@gmail.com";
 
 function str(formData: FormData, key: string): string {
   const v = formData.get(key);
