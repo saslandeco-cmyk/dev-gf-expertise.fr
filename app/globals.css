@@ -261,3 +261,14 @@
     --padding-right: 5% !important;
   }
 }
+
+/* foire-aux-questions page: removes the 150px top margin the original
+   Elementor mobile override added above this hero container, same
+   breakpoint as that rule (767px, Elementor's own, not the site's usual
+   689.98px). !important for the same reason as above - our stylesheet
+   loads before the migrated wp-content bundle. */
+@media (max-width: 767px) {
+  .elementor-4150 .elementor-element.elementor-element-08eec8c {
+    --margin-top: 0px !important;
+  }
+}
