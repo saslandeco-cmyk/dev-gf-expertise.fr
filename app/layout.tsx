@@ -24,12 +24,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         {/* Powers the Google-reviews carousel (markup already in
             content/{__home__,contact,expert-en-batiment,expert-en-batiment-landes-pays-basque-bordeaux-sud}/body.html
-            as a <pre class="ti-widget">) - this official Trustindex loader
-            was present on the live site but got stripped along with every
-            other script during migration, leaving the widget's container
-            collapsed/invisible. It's a no-op on pages without a .ti-widget
-            element, so loading it site-wide is harmless. */}
-        <Script src="https://cdn.trustindex.io/loader.js" strategy="lazyOnload" />
+            as a <pre class="ti-widget">). This is Trustindex's standalone
+            "universal" embed (account dashboard > Widgets > Embed code),
+            not the WordPress-plugin loader - it fetches live review data
+            itself via its own hash-identified API rather than depending on
+            WordPress to keep a cached copy fresh, which matters since this
+            site is meant to replace WordPress entirely, not run alongside
+            it. No-op on pages without a .ti-widget element. */}
+        <Script src="https://cdn.trustindex.io/loader.js?65ef23687a63957d9906eeb8168" strategy="lazyOnload" />
       </body>
     </html>
   );
