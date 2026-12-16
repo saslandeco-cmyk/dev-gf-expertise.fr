@@ -272,3 +272,16 @@
     --margin-top: 0px !important;
   }
 }
+
+/* expert-batiment / expert-batiment/dax-landes pages (shared Elementor
+   template 570): fixed to 65.646% width at every breakpoint via the
+   --container-widget-width custom property (its sibling max-width:65.646%
+   is already dead code, overridden everywhere by the more specific generic
+   rule ".elementor .e-con > .elementor-widget{max-width:100%}" - not
+   something introduced here). Mobile-only, full width; tablet/desktop
+   keep the original 65.646%. */
+@media (max-width: 689.98px) {
+  .elementor-570 .elementor-element.elementor-element-8d48307 {
+    --container-widget-width: 100% !important;
+  }
+}
