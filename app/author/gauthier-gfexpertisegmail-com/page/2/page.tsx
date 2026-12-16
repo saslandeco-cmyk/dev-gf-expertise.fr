@@ -31,7 +31,7 @@ export default async function Page() {
   return (
     <>
       <div dangerouslySetInnerHTML={{ __html: headHtml }} />
-      <div className="archive paged author author-gauthier-gfexpertisegmail-com author-2 wp-custom-logo wp-embed-responsive paged-2 author-paged-2 wp-theme-blocksy wp-child-theme-gf-expertise-child elementor-default elementor-kit-919 modula-best-grid-gallery ct-elementor-default-template" dangerouslySetInnerHTML={{ __html: effectiveBodyHtml }} />
+      <div className="archive paged author author-gauthier-gfexpertisegmail-com author-2 wp-custom-logo wp-embed-responsive paged-2 author-paged-2 wp-theme-blocksy wp-child-theme-gf-expertise-child elementor-default elementor-kit-919 modula-best-grid-gallery ct-elementor-default-template" data-link="type-2" data-prefix="author" data-header="type-1" data-footer="type-1" data-burst_id="0" data-burst_type="author" dangerouslySetInnerHTML={{ __html: effectiveBodyHtml }} />
     </>
   );
 }

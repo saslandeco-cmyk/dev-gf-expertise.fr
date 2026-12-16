@@ -156,17 +156,30 @@
    (Liens / Informations / Expert en bâtiment) are direct siblings in a
    single-column grid, so they stack one per row. Switching to 4 columns
    puts each sibling into its own column in DOM order - logo first, then
-   the three widget areas lined up beside it in the same row. */
-#footer .ct-container {
-  grid-template-columns: repeat(4, auto);
-  justify-content: space-between;
-  background-color: #181818;
-  width: 100vw !important;
-  max-width: 100vw !important;
-  --container-spacing: 30px;
-  padding-left: 200px;
-  padding-right: 200px;
-  box-sizing: border-box;
+   the three widget areas lined up beside it in the same row.
+   Desktop-only (matches the theme's own 1000px breakpoint): the real root
+   cause was that migrated pages never carried the original <body
+   data-footer="type-1"> attribute the theme's own responsive CSS is gated
+   behind (see generate.mjs's bodyDataAttrs), so every one of its per-
+   breakpoint column rules silently failed to match and the grid fell back
+   to the browser's auto-placement default. Restoring that attribute lets
+   the theme's own tablet/mobile column counts apply again - this override
+   only needs to remain for desktop, where it was fixing a real single-
+   column stacking bug, not the ones we just unblocked. Without this guard
+   the fixed 200px side padding alone collapses every column to 0px on a
+   375px-wide screen. */
+@media (min-width: 1000px) {
+  #footer .ct-container {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    background-color: #181818;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    --container-spacing: 30px;
+    padding-left: 200px;
+    padding-right: 200px;
+    box-sizing: border-box;
+  }
 }
 
 #footer a {

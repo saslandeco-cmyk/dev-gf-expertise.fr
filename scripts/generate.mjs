@@ -190,7 +190,24 @@ function transformHtml(html, pageUrl) {
 
   const bodyHtml = $("body").html() || "";
   const bodyClass = $("body").attr("class") || "";
-  return { title, description, headHtml, bodyHtml, bodyClass };
+  // The theme gates a lot of its responsive CSS behind data-* attributes on
+  // <body> (e.g. `[data-footer*="type-1"] .ct-footer [data-row*="middle"]>div`
+  // controls the footer's column count per breakpoint) rather than just
+  // classes. Capturing only bodyClass silently drops these, so every such
+  // selector never matches and the grid falls back to the browser's
+  // default auto-placement - which looks fine on wide viewports by luck but
+  // collapses footer columns to near-zero width on narrow ones. Carrying
+  // these onto the wrapper div (any ancestor of the content works for CSS
+  // attribute-selector matching, it doesn't have to be the real <body>)
+  // restores the correct per-breakpoint rules without touching desktop.
+  const bodyDataAttrs = {};
+  const bodyEl = $("body").get(0);
+  if (bodyEl) {
+    for (const [name, value] of Object.entries(bodyEl.attribs || {})) {
+      if (name.toLowerCase().startsWith("data-")) bodyDataAttrs[name] = value;
+    }
+  }
+  return { title, description, headHtml, bodyHtml, bodyClass, bodyDataAttrs };
 }
 
 // Tags editable leaf content (text nodes and images) with stable, sequential
@@ -293,7 +310,7 @@ async function main() {
       }
     }
 
-    const { title, description, headHtml, bodyHtml, bodyClass } = transformHtml(html, urlStr);
+    const { title, description, headHtml, bodyHtml, bodyClass, bodyDataAttrs } = transformHtml(html, urlStr);
     const segments = segmentsFromUrl(urlStr);
 
     const contentDir = path.join(CONTENT_DIR, ...(segments.length ? segments : ["__home__"]));
@@ -345,7 +362,9 @@ export default async function Page() {
   return (
     <>
       <div dangerouslySetInnerHTML={{ __html: headHtml }} />
-      <div className=${JSON.stringify(bodyClass)} dangerouslySetInnerHTML={{ __html: effectiveBodyHtml }} />
+      <div className=${JSON.stringify(bodyClass)} ${Object.entries(bodyDataAttrs)
+      .map(([k, v]) => `${k}=${JSON.stringify(v)}`)
+      .join(" ")} dangerouslySetInnerHTML={{ __html: effectiveBodyHtml }} />
     </>
   );
 }
