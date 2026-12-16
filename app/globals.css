@@ -231,3 +231,19 @@
     align-items: center;
   }
 }
+
+/* Contact form (WPForms legacy layout, used on home/contact/expert-batiment
+   pages): Téléphone/E-mail/Code postal are fixed 33% floats with no
+   built-in mobile breakpoint, so on a narrow phone screen the three end up
+   squeezed to under 120px each. Stack them on mobile only (matches the
+   theme's own breakpoint) - tablet and desktop already have enough room
+   side by side and are left untouched. */
+@media (max-width: 689.98px) {
+  #wpforms-1134-field_6-container,
+  #wpforms-1134-field_5-container,
+  #wpforms-1134-field_8-container {
+    width: 100% !important;
+    float: none !important;
+    margin-left: 0 !important;
+  }
+}
