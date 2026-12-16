@@ -3,6 +3,7 @@
 
 #header.ct-header {
   height: 100px;
+  background-color: #f7f7f7;
 }
 
 #header.ct-header .ct-menu-link {
