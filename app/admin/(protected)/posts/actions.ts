@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth-guard";
 import { slugify } from "@/lib/slugify";
+import { sanitizePostHtml } from "@/lib/sanitize-post-html";
 
 async function uniqueSlug(base: string, ignoreId?: string): Promise<string> {
   let slug = slugify(base) || "article";
@@ -24,7 +25,7 @@ export async function createPost(formData: FormData) {
   const title = String(formData.get("title") ?? "").trim();
   const excerpt = String(formData.get("excerpt") ?? "").trim() || null;
   const coverImageUrl = String(formData.get("coverImageUrl") ?? "").trim() || null;
-  const bodyHtml = String(formData.get("bodyHtml") ?? "");
+  const bodyHtml = sanitizePostHtml(String(formData.get("bodyHtml") ?? ""));
   const published = formData.get("published") === "on";
 
   if (!title) throw new Error("Le titre est requis.");
@@ -53,7 +54,7 @@ export async function updatePost(id: string, formData: FormData) {
   const title = String(formData.get("title") ?? "").trim();
   const excerpt = String(formData.get("excerpt") ?? "").trim() || null;
   const coverImageUrl = String(formData.get("coverImageUrl") ?? "").trim() || null;
-  const bodyHtml = String(formData.get("bodyHtml") ?? "");
+  const bodyHtml = sanitizePostHtml(String(formData.get("bodyHtml") ?? ""));
   const published = formData.get("published") === "on";
 
   if (!title) throw new Error("Le titre est requis.");

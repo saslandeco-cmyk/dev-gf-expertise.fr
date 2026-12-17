@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth-guard";
 import { slugify } from "@/lib/slugify";
 import { isReservedSlug } from "@/lib/reserved-slugs";
+import { sanitizePostHtml } from "@/lib/sanitize-post-html";
 
 async function assertAvailableSlug(slug: string, ignoreId?: string) {
   if (!slug) throw new Error("L'adresse (slug) est requise.");
@@ -24,7 +25,7 @@ function readForm(formData: FormData) {
   const excerpt = String(formData.get("excerpt") ?? "").trim() || null;
   const metaDescription = String(formData.get("metaDescription") ?? "").trim() || null;
   const coverImageUrl = String(formData.get("coverImageUrl") ?? "").trim() || null;
-  const bodyHtml = String(formData.get("bodyHtml") ?? "");
+  const bodyHtml = sanitizePostHtml(String(formData.get("bodyHtml") ?? ""));
   const published = formData.get("published") === "on";
   return { title, slug, excerpt, metaDescription, coverImageUrl, bodyHtml, published };
 }

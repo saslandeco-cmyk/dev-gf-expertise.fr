@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { SITE_URL } from "@/lib/site-url";
+import { sanitizePostHtml } from "@/lib/sanitize-post-html";
 
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -24,7 +25,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         // eslint-disable-next-line @next/next/no-img-element
         <img src={post.coverImageUrl} alt="" className="blog-cover" />
       ) : null}
-      <div className="blog-body" dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />
+      <div className="blog-body" dangerouslySetInnerHTML={{ __html: sanitizePostHtml(post.bodyHtml) }} />
     </article>
   );
 }

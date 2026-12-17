@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { prisma } from "@/lib/prisma";
+import { isRateLimited } from "@/lib/rate-limit";
 
 // Every page that embeds the WPForms widget (content/contact,
 // content/__home__, etc.) posts its plain HTML <form> here directly - see
@@ -14,6 +15,12 @@ function str(formData: FormData, key: string): string {
 }
 
 export async function POST(request: Request) {
+  // 5 submissions per IP per 10 minutes - a real visitor never needs more
+  // than that; blocks naive scripted spam without needing a CAPTCHA.
+  if (await isRateLimited("contact", { max: 5, windowMs: 10 * 60 * 1000 })) {
+    return redirectTo(request, "/contact/?form-error=1");
+  }
+
   const formData = await request.formData();
 
   // Honeypot: a hidden field named "website" that real visitors never see

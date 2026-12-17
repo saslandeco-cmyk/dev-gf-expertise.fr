@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { SITE_URL } from "@/lib/site-url";
+import { sanitizePostHtml } from "@/lib/sanitize-post-html";
 
 // Catches any single-segment URL that isn't already a static route folder -
 // Next.js always matches a literal folder (e.g. app/contact/) before this
@@ -18,7 +19,7 @@ export default async function CustomPage({ params }: { params: Promise<{ slug: s
         // eslint-disable-next-line @next/next/no-img-element
         <img src={page.coverImageUrl} alt="" className="blog-cover" />
       ) : null}
-      <div className="blog-body" dangerouslySetInnerHTML={{ __html: page.bodyHtml }} />
+      <div className="blog-body" dangerouslySetInnerHTML={{ __html: sanitizePostHtml(page.bodyHtml) }} />
     </article>
   );
 }
