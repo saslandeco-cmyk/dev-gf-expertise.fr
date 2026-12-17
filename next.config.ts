@@ -3,9 +3,8 @@ import type { NextConfig } from "next";
 // Content-Security-Policy, Report-Only for now (see comment below). Origins
 // were inventoried from what this site actually loads as resources (not
 // plain <a href> links to news articles etc, which CSP doesn't govern):
-// GTM/Ads, Google Maps, YouTube embeds, Google Fonts, and Vercel Blob
-// (admin-uploaded images). Trustindex is gone - the reviews widget was
-// removed site-wide.
+// GTM/Ads, Trustindex's live reviews widget, Google Maps, YouTube embeds,
+// Google Fonts, and Vercel Blob (admin-uploaded images).
 // Verified against real browser reports (Playwright, securitypolicyviolation
 // events) on "/", "/contact/", and "/foire-aux-questions/" - not just guessed
 // from reading the markup. 'unsafe-eval' is dev-only: React's dev-mode error
@@ -18,12 +17,16 @@ const cspReportOnlyHeader = [
   // this), which would drop the static prerendering all 44 migrated pages
   // currently get. This still meaningfully narrows which *origins* can run,
   // even though it can't stop an inline-script-based XSS on its own.
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://maps.googleapis.com https://googleads.g.doubleclick.net https://static.doubleclick.net`,
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "img-src 'self' data: blob: https://lh3.googleusercontent.com https://maps.gstatic.com https://maps.googleapis.com https://i.ytimg.com https://*.public.blob.vercel-storage.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://cdn.trustindex.io https://maps.googleapis.com https://googleads.g.doubleclick.net https://static.doubleclick.net`,
+  // cdn.trustindex.io: the reviews widget loads a preset stylesheet from
+  // its own CDN rather than inlining it.
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.trustindex.io",
+  "img-src 'self' data: blob: https://cdn.trustindex.io https://lh3.googleusercontent.com https://maps.gstatic.com https://maps.googleapis.com https://i.ytimg.com https://*.public.blob.vercel-storage.com",
+  // cdn.trustindex.io: the widget also serves its own webfonts (Poppins)
+  // rather than going through Google Fonts.
+  "font-src 'self' https://fonts.gstatic.com https://cdn.trustindex.io",
   "frame-src https://www.youtube.com https://www.google.com https://maps.google.com",
-  "connect-src 'self' https://maps.googleapis.com https://www.google-analytics.com https://*.analytics.google.com https://googleads.g.doubleclick.net",
+  "connect-src 'self' https://cdn.trustindex.io https://maps.googleapis.com https://www.google-analytics.com https://*.analytics.google.com https://googleads.g.doubleclick.net",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
