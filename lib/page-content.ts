@@ -25,6 +25,13 @@ export async function getEffectiveBodyHtml(slug: string, staticHtml: string): Pr
 
   const $ = cheerio.load(staticHtml);
   for (const [editId, value] of Object.entries(fields)) {
+    // generate.mjs only ever emits data-edit-id values matching this exact
+    // shape ("e" + a sequential number). editId is interpolated into a CSS
+    // selector below, so without this check, a crafted key saved through
+    // the admin editor's Server Action could smuggle selector syntax into
+    // cheerio/css-what (see GHSA-4x64-245j-54h4) - rejecting anything else
+    // closes that off without affecting any legitimate override.
+    if (!/^e\d+$/.test(editId)) continue;
     const el = $(`[data-edit-id="${editId}"]`);
     if (el.length === 0) continue;
     if (el.is("img")) {
