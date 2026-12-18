@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import { getEffectiveBodyHtml } from "@/lib/page-content";
+import TrustindexLoader from "@/components/TrustindexLoader";
 
 export const metadata: Metadata = {
   title: "Accueil - GF Expertise",
@@ -45,6 +46,12 @@ export default async function Page() {
       />
       <div dangerouslySetInnerHTML={{ __html: headHtml }} />
       <div className="home wp-singular page-template-default page page-id-731 wp-custom-logo wp-embed-responsive wp-theme-blocksy wp-child-theme-gf-expertise-child elementor-default elementor-kit-919 elementor-page elementor-page-731 modula-best-grid-gallery ct-elementor-default-template" data-link="type-2" data-prefix="single_page" data-header="type-1" data-footer="type-1" data-burst_id="731" data-burst_type="page" dangerouslySetInnerHTML={{ __html: effectiveBodyHtml }} />
+      {/* Renders the Trustindex Google reviews widget into the
+          <div data-src="...loader.js?<hash>"> placeholder already sitting
+          in effectiveBodyHtml, right after the YouTube videos - Trustindex's
+          "advanced" embed method for frameworks that can't place a bare
+          <script> tag exactly where the widget should render. */}
+      <TrustindexLoader />
     </>
   );
 }
