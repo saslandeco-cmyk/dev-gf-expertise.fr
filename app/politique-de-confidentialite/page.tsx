@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import { getEffectiveBodyHtml } from "@/lib/page-content";
-import GoogleReviewsWidget from "@/components/GoogleReviewsWidget";
 
 export const metadata: Metadata = {
   title: "Protection des données personnelles - GF Expertise",
@@ -33,7 +32,6 @@ export default async function Page() {
     <>
       <div dangerouslySetInnerHTML={{ __html: headHtml }} />
       <div className="privacy-policy wp-singular page-template page-template-elementor_header_footer page page-id-3 wp-custom-logo wp-embed-responsive wp-theme-blocksy wp-child-theme-gf-expertise-child elementor-default elementor-template-full-width elementor-kit-919 elementor-page elementor-page-3 modula-best-grid-gallery" data-link="type-2" data-prefix="single_page" data-header="type-1" data-footer="type-1" data-burst_id="3" data-burst_type="page" dangerouslySetInnerHTML={{ __html: effectiveBodyHtml }} />
-      <GoogleReviewsWidget />
     </>
   );
 }

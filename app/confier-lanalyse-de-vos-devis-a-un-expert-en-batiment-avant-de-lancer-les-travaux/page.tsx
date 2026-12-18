@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import { getEffectiveBodyHtml } from "@/lib/page-content";
-import GoogleReviewsWidget from "@/components/GoogleReviewsWidget";
 
 export const metadata: Metadata = {
   title: "Pourquoi confier l’analyse de vos devis à un expert en bâtiment avant de lancer les travaux ? - GF Expertise",
@@ -35,7 +34,6 @@ export default async function Page() {
     <>
       <div dangerouslySetInnerHTML={{ __html: headHtml }} />
       <div className="wp-singular page-template-default page page-id-5188 wp-custom-logo wp-embed-responsive wp-theme-blocksy wp-child-theme-gf-expertise-child elementor-default elementor-kit-919 elementor-page elementor-page-5188 modula-best-grid-gallery ct-elementor-default-template" data-link="type-2" data-prefix="single_page" data-header="type-1" data-footer="type-1" data-burst_id="5188" data-burst_type="page" dangerouslySetInnerHTML={{ __html: effectiveBodyHtml }} />
-      <GoogleReviewsWidget />
     </>
   );
 }

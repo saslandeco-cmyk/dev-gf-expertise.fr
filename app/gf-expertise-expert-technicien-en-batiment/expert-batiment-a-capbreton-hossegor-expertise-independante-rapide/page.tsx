@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import { getEffectiveBodyHtml } from "@/lib/page-content";
-import GoogleReviewsWidget from "@/components/GoogleReviewsWidget";
 
 export const metadata: Metadata = {
   title: "Expert bâtiment à CAPBRETON / HOSSEGOR – Expertise indépendante rapide - GF Expertise",
@@ -35,7 +34,6 @@ export default async function Page() {
     <>
       <div dangerouslySetInnerHTML={{ __html: headHtml }} />
       <div className="wp-singular page-template-default page page-id-5097 page-child parent-pageid-454 wp-custom-logo wp-embed-responsive wp-theme-blocksy wp-child-theme-gf-expertise-child elementor-default elementor-kit-919 modula-best-grid-gallery ct-elementor-default-template" data-link="type-2" data-prefix="single_page" data-header="type-1" data-footer="type-1" data-burst_id="5097" data-burst_type="page" dangerouslySetInnerHTML={{ __html: effectiveBodyHtml }} />
-      <GoogleReviewsWidget />
     </>
   );
 }
