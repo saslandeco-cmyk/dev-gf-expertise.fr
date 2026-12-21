@@ -12,7 +12,9 @@ function isAuthorizedCronRequest(request: Request): boolean {
   return auth === `Bearer ${process.env.CRON_SECRET}`;
 }
 
-const RETENTION_DAYS = 30;
+// ~12 monthly backups kept, now that the cron only runs once a month -
+// 30 days would have pruned every backup down to just the latest one.
+const RETENTION_DAYS = 365;
 
 export async function GET(request: Request) {
   if (!process.env.CRON_SECRET || !isAuthorizedCronRequest(request)) {
