@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { prisma } from "@/lib/prisma";
-import { isRateLimited } from "@/lib/rate-limit";
+import { isRateLimited, clientIp } from "@/lib/rate-limit";
+import { verifyRecaptcha } from "@/lib/recaptcha";
 
 // Every page that embeds the WPForms widget (content/contact,
 // content/__home__, etc.) posts its plain HTML <form> here directly - see
@@ -28,6 +29,11 @@ export async function POST(request: Request) {
   // success without saving or emailing anything.
   if (str(formData, "website")) {
     return redirectTo(request, "/merci-pour-votre-demande/");
+  }
+
+  const recaptchaToken = str(formData, "wpforms[recaptcha]");
+  if (!(await verifyRecaptcha(recaptchaToken, await clientIp()))) {
+    return redirectTo(request, "/contact/?form-error=1");
   }
 
   const firstName = str(formData, "wpforms[fields][3][first]");

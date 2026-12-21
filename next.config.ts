@@ -26,7 +26,8 @@ const cspReportOnlyHeader = [
   // rather than going through Google Fonts.
   "font-src 'self' https://fonts.gstatic.com https://cdn.trustindex.io",
   "frame-src https://www.youtube.com https://www.google.com https://maps.google.com",
-  "connect-src 'self' https://cdn.trustindex.io https://maps.googleapis.com https://www.google-analytics.com https://*.analytics.google.com https://googleads.g.doubleclick.net",
+  // https://www.google.com: reCAPTCHA v3's background scoring requests.
+  "connect-src 'self' https://cdn.trustindex.io https://www.google.com https://maps.googleapis.com https://www.google-analytics.com https://*.analytics.google.com https://googleads.g.doubleclick.net",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

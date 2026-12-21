@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import { getEffectiveBodyHtml } from "@/lib/page-content";
+import RecaptchaV3 from "@/components/RecaptchaV3";
 
 export const metadata: Metadata = {
   title: "Contact - GF Expertise",
@@ -53,6 +54,7 @@ export default async function Page({
         </p>
       ) : null}
       <div className="wp-singular page-template page-template-elementor_header_footer page page-id-206 wp-custom-logo wp-embed-responsive wp-theme-blocksy wp-child-theme-gf-expertise-child elementor-default elementor-template-full-width elementor-kit-919 elementor-page elementor-page-206 modula-best-grid-gallery" data-link="type-2" data-prefix="single_page" data-header="type-1" data-footer="type-1" data-burst_id="206" data-burst_type="page" dangerouslySetInnerHTML={{ __html: effectiveBodyHtml }} />
+      <RecaptchaV3 />
     </>
   );
 }

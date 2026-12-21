@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import { getEffectiveBodyHtml } from "@/lib/page-content";
+import RecaptchaV3 from "@/components/RecaptchaV3";
 import TrustindexLoader from "@/components/TrustindexLoader";
 
 export const metadata: Metadata = {
@@ -52,6 +53,7 @@ export default async function Page() {
           "advanced" embed method for frameworks that can't place a bare
           <script> tag exactly where the widget should render. */}
       <TrustindexLoader />
+      <RecaptchaV3 />
     </>
   );
 }

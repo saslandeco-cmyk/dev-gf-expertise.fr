@@ -41,7 +41,7 @@ export async function isRateLimited(
   }
 }
 
-async function clientIp(): Promise<string> {
+export async function clientIp(): Promise<string> {
   const h = await headers();
   // Vercel sets x-forwarded-for; the first entry is the original client.
   const forwarded = h.get("x-forwarded-for");
