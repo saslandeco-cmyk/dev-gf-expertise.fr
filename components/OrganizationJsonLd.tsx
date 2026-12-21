@@ -23,6 +23,19 @@ const jsonLd = {
     addressLocality: "Linxe",
     addressCountry: "FR",
   },
+  // Commune-center coordinates for Linxe (40260) - precise enough for a
+  // local-business map listing, not meant to pin the exact building.
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 43.9217,
+    longitude: -1.2456,
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "19:00",
+  },
   areaServed: ["Landes", "Pays Basque", "Pyrénées-Atlantiques", "Béarn", "Bordeaux"],
   sameAs: ["https://www.instagram.com/gf.expertise/"],
 };

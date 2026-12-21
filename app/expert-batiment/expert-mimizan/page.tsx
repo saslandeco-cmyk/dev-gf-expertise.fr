@@ -4,12 +4,12 @@ import type { Metadata } from "next";
 import { getEffectiveBodyHtml } from "@/lib/page-content";
 
 export const metadata: Metadata = {
-  title: "Expert bâtiment à Dax – Expertise indépendante rapide - GF Expertise",
-  description: "Expert bâtiment indépendant à Dax et dans le sud des Landes : fissures, humidité, malfaçons, réception de travaux. Intervention rapide.",
+  title: "Expert bâtiment à Mimizan – Expertise indépendante rapide - GF Expertise",
+  description: "Expert bâtiment indépendant à Mimizan et sur la côte landaise : fissures, humidité, malfaçons, réception de travaux. Intervention rapide.",
   alternates: { canonical: "https://gf-expertise.fr/expert-batiment/expert-mimizan/" },
   openGraph: {
-    title: "Expert bâtiment à Dax – Expertise indépendante rapide - GF Expertise",
-    description: "Expert bâtiment indépendant à Dax et dans le sud des Landes : fissures, humidité, malfaçons, réception de travaux. Intervention rapide.",
+    title: "Expert bâtiment à Mimizan – Expertise indépendante rapide - GF Expertise",
+    description: "Expert bâtiment indépendant à Mimizan et sur la côte landaise : fissures, humidité, malfaçons, réception de travaux. Intervention rapide.",
     images: ["https://gf-expertise.fr/wp-content/uploads/2020/12/Capture-decran-2020-12-16-133704.png"],
     siteName: "GF Expertise",
     locale: "fr_FR",
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Expert bâtiment à Dax – Expertise indépendante rapide - GF Expertise",
-    description: "Expert bâtiment indépendant à Dax et dans le sud des Landes : fissures, humidité, malfaçons, réception de travaux. Intervention rapide.",
+    title: "Expert bâtiment à Mimizan – Expertise indépendante rapide - GF Expertise",
+    description: "Expert bâtiment indépendant à Mimizan et sur la côte landaise : fissures, humidité, malfaçons, réception de travaux. Intervention rapide.",
     images: ["https://gf-expertise.fr/wp-content/uploads/2020/12/Capture-decran-2020-12-16-133704.png"],
   },
 };

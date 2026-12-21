@@ -5,11 +5,11 @@ import { getEffectiveBodyHtml } from "@/lib/page-content";
 import RecaptchaV3 from "@/components/RecaptchaV3";
 
 export const metadata: Metadata = {
-  title: "Accueil - GF Expertise",
+  title: "Expert en Bâtiment Bayonne et Pays Basque - GF Expertise",
   description: "Frédéric Gauthier, expert en bâtiment indépendant à Bayonne et dans le Pays Basque : fissures, malfaçons, expertise avant achat, litiges.",
   alternates: { canonical: "https://gf-expertise.fr/expert-batiment/bayonne-pays-basque/" },
   openGraph: {
-    title: "Accueil - GF Expertise",
+    title: "Expert en Bâtiment Bayonne et Pays Basque - GF Expertise",
     description: "Frédéric Gauthier, expert en bâtiment indépendant à Bayonne et dans le Pays Basque : fissures, malfaçons, expertise avant achat, litiges.",
     images: ["https://gf-expertise.fr/wp-content/uploads/2026/01/perturbationb.png"],
     siteName: "GF Expertise",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Accueil - GF Expertise",
+    title: "Expert en Bâtiment Bayonne et Pays Basque - GF Expertise",
     description: "Frédéric Gauthier, expert en bâtiment indépendant à Bayonne et dans le Pays Basque : fissures, malfaçons, expertise avant achat, litiges.",
     images: ["https://gf-expertise.fr/wp-content/uploads/2026/01/perturbationb.png"],
   },

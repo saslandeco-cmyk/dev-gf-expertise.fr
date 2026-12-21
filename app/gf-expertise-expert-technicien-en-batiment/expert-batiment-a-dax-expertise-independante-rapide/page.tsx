@@ -4,12 +4,12 @@ import type { Metadata } from "next";
 import { getEffectiveBodyHtml } from "@/lib/page-content";
 
 export const metadata: Metadata = {
-  title: "Expert bâtiment à Mont-de-Marsan – Expertise indépendante rapide - GF Expertise",
-  description: "Expert bâtiment indépendant à Mont-de-Marsan : fissures, humidité, malfaçons, réception de travaux. Expertise technique fiable et rapide.",
+  title: "Expert bâtiment à Dax – Expertise indépendante rapide - GF Expertise",
+  description: "Expert bâtiment indépendant à Dax : fissures, humidité, malfaçons, réception de travaux. Expertise technique fiable et rapide.",
   alternates: { canonical: "https://gf-expertise.fr/gf-expertise-expert-technicien-en-batiment/expert-batiment-a-dax-expertise-independante-rapide/" },
   openGraph: {
-    title: "Expert bâtiment à Mont-de-Marsan – Expertise indépendante rapide - GF Expertise",
-    description: "Expert bâtiment indépendant à Mont-de-Marsan : fissures, humidité, malfaçons, réception de travaux. Expertise technique fiable et rapide.",
+    title: "Expert bâtiment à Dax – Expertise indépendante rapide - GF Expertise",
+    description: "Expert bâtiment indépendant à Dax : fissures, humidité, malfaçons, réception de travaux. Expertise technique fiable et rapide.",
     images: ["https://gf-expertise.fr/wp-content/uploads/2021/11/Fissure.png"],
     siteName: "GF Expertise",
     locale: "fr_FR",
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Expert bâtiment à Mont-de-Marsan – Expertise indépendante rapide - GF Expertise",
-    description: "Expert bâtiment indépendant à Mont-de-Marsan : fissures, humidité, malfaçons, réception de travaux. Expertise technique fiable et rapide.",
+    title: "Expert bâtiment à Dax – Expertise indépendante rapide - GF Expertise",
+    description: "Expert bâtiment indépendant à Dax : fissures, humidité, malfaçons, réception de travaux. Expertise technique fiable et rapide.",
     images: ["https://gf-expertise.fr/wp-content/uploads/2021/11/Fissure.png"],
   },
 };
