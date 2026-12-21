@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  verification: { google: "uOhxChapr9EiJ7qzFANgd8V7nGkF20OmJQPpgnZ5YVg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
