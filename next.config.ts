@@ -101,6 +101,16 @@ const nextConfig: NextConfig = {
         destination: "/foire-aux-questions/",
         permanent: true,
       },
+      // /expert-batiment/dax-landes/ was a byte-for-byte duplicate of
+      // /expert-batiment/ despite its URL suggesting Dax/Landes-specific
+      // content - consolidating its SEO value onto the page that's
+      // actually optimized for Dax instead of leaving two identical pages
+      // indexed.
+      {
+        source: "/expert-batiment/dax-landes",
+        destination: "/gf-expertise-expert-technicien-en-batiment/expert-batiment-a-dax-expertise-independante-rapide/",
+        permanent: true,
+      },
     ];
   },
 };
