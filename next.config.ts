@@ -111,6 +111,14 @@ const nextConfig: NextConfig = {
         destination: "/gf-expertise-expert-technicien-en-batiment/expert-batiment-a-dax-expertise-independante-rapide/",
         permanent: true,
       },
+      // /assistance-a-maitre-douvrage/ was another byte-for-byte duplicate,
+      // this time of /maitrise-oeuvre/ - same consolidation as the two
+      // redirects above.
+      {
+        source: "/assistance-a-maitre-douvrage",
+        destination: "/maitrise-oeuvre/",
+        permanent: true,
+      },
     ];
   },
 };

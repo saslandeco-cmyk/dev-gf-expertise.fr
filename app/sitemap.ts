@@ -10,6 +10,13 @@ const NOINDEX_SLUGS = new Set([
   "expert-en-batiment",
   "expert-en-batiment-landes-pays-basque-bordeaux-sud",
   "mentions-legales",
+  // WordPress category/author archive & pagination listings - thin,
+  // duplicate-of-the-real-articles content, not worth indexing on their own.
+  "category/actus",
+  "category/actus/page/2",
+  "category/non-classe",
+  "author/gauthier-gfexpertisegmail-com",
+  "author/gauthier-gfexpertisegmail-com/page/2",
 ]);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Archives des Non classé - GF Expertise",
   description: "",
   alternates: { canonical: "https://gf-expertise.fr/category/non-classe/" },
+  robots: { index: false, follow: false },
   openGraph: {
     title: "Archives des Non classé - GF Expertise",
     siteName: "GF Expertise",

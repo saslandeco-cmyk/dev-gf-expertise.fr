@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Archives des Actualites - GF Expertise",
   description: "",
   alternates: { canonical: "https://gf-expertise.fr/category/actus/" },
+  robots: { index: false, follow: false },
   openGraph: {
     title: "Archives des Actualites - GF Expertise",
     siteName: "GF Expertise",

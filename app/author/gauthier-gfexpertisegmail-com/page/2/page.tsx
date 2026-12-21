@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Frédéric Gauthier, auteur/autrice sur GF Expertise - Page 2 sur 2",
   description: "",
   alternates: { canonical: "https://gf-expertise.fr/author/gauthier-gfexpertisegmail-com/page/2/" },
+  robots: { index: false, follow: false },
   openGraph: {
     title: "Frédéric Gauthier, auteur/autrice sur GF Expertise - Page 2 sur 2",
     images: ["https://gf-expertise.fr/wp-content/litespeed/avatar/754f278181eb8682556151c28a569c28.jpg?ver=1790874893"],
