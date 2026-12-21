@@ -3,7 +3,10 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 
 const MAX_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
-const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml"];
+// No image/svg+xml: an SVG can carry an embedded <script>, which an <img>
+// tag won't run but a direct navigation or iframe to the blob URL would -
+// not worth the risk for admin cover images.
+const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 
 export async function POST(request: Request) {
   const session = await auth();
