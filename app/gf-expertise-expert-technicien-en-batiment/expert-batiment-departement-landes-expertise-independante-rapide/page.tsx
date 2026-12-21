@@ -4,11 +4,11 @@ import type { Metadata } from "next";
 import { getEffectiveBodyHtml } from "@/lib/page-content";
 
 export const metadata: Metadata = {
-  title: "Expert bâtiment DEPARTEMENT LANDES – Expertise indépendante rapide - GF Expertise",
+  title: "Expert bâtiment Département Landes – Expertise indépendante rapide - GF Expertise",
   description: "Expert bâtiment indépendant dans tout le département des Landes : fissures, humidité, malfaçons, réception de travaux. Expertise fiable et rapide.",
   alternates: { canonical: "https://gf-expertise.fr/gf-expertise-expert-technicien-en-batiment/expert-batiment-departement-landes-expertise-independante-rapide/" },
   openGraph: {
-    title: "Expert bâtiment DEPARTEMENT LANDES – Expertise indépendante rapide - GF Expertise",
+    title: "Expert bâtiment Département Landes – Expertise indépendante rapide - GF Expertise",
     description: "Expert bâtiment indépendant dans tout le département des Landes : fissures, humidité, malfaçons, réception de travaux. Expertise fiable et rapide.",
     siteName: "GF Expertise",
     locale: "fr_FR",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Expert bâtiment DEPARTEMENT LANDES – Expertise indépendante rapide - GF Expertise",
+    title: "Expert bâtiment Département Landes – Expertise indépendante rapide - GF Expertise",
     description: "Expert bâtiment indépendant dans tout le département des Landes : fissures, humidité, malfaçons, réception de travaux. Expertise fiable et rapide.",
   },
 };

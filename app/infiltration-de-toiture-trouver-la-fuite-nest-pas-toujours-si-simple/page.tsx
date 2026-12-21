@@ -4,11 +4,11 @@ import type { Metadata } from "next";
 import { getEffectiveBodyHtml } from "@/lib/page-content";
 
 export const metadata: Metadata = {
-  title: "INFILTRATION DE TOITURE : TROUVER LA FUITE N’EST PAS TOUJOURS SI SIMPLE - GF Expertise",
+  title: "Infiltration de toiture : trouver la fuite n’est pas toujours simple - GF Expertise",
   description: "Infiltration de toiture : pourquoi trouver l'origine d'une fuite n'est pas toujours simple, et comment un expert en identifie la cause.",
   alternates: { canonical: "https://gf-expertise.fr/infiltration-de-toiture-trouver-la-fuite-nest-pas-toujours-si-simple/" },
   openGraph: {
-    title: "INFILTRATION DE TOITURE : TROUVER LA FUITE N’EST PAS TOUJOURS SI SIMPLE - GF Expertise",
+    title: "Infiltration de toiture : trouver la fuite n’est pas toujours simple - GF Expertise",
     description: "Infiltration de toiture : pourquoi trouver l'origine d'une fuite n'est pas toujours simple, et comment un expert en identifie la cause.",
     images: ["https://gf-expertise.fr/wp-content/uploads/2026/10/Localiser-une-infiltration-de-toiture.png"],
     siteName: "GF Expertise",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "INFILTRATION DE TOITURE : TROUVER LA FUITE N’EST PAS TOUJOURS SI SIMPLE - GF Expertise",
+    title: "Infiltration de toiture : trouver la fuite n’est pas toujours simple - GF Expertise",
     description: "Infiltration de toiture : pourquoi trouver l'origine d'une fuite n'est pas toujours simple, et comment un expert en identifie la cause.",
     images: ["https://gf-expertise.fr/wp-content/uploads/2026/10/Localiser-une-infiltration-de-toiture.png"],
   },

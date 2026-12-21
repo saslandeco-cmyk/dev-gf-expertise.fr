@@ -4,11 +4,11 @@ import type { Metadata } from "next";
 import { getEffectiveBodyHtml } from "@/lib/page-content";
 
 export const metadata: Metadata = {
-  title: "GF Expertise dans Capital: vos achats immobiliers en toute sérénité - GF Expertise",
+  title: "GF Expertise dans le magazine Capital : achats immobiliers en toute sérénité - GF Expertise",
   description: "GF Expertise dans le magazine Capital : interview de Frédéric Gauthier sur l'expertise indépendante avant un achat immobilier.",
   alternates: { canonical: "https://gf-expertise.fr/capital-expertise-achats-immobiliers/" },
   openGraph: {
-    title: "GF Expertise dans Capital: vos achats immobiliers en toute sérénité - GF Expertise",
+    title: "GF Expertise dans le magazine Capital : achats immobiliers en toute sérénité - GF Expertise",
     description: "GF Expertise dans le magazine Capital : interview de Frédéric Gauthier sur l'expertise indépendante avant un achat immobilier.",
     images: ["https://gf-expertise.fr/wp-content/uploads/2020/02/WIN_20191227_16_04_22_Pro-scaled.jpg"],
     siteName: "GF Expertise",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "GF Expertise dans Capital: vos achats immobiliers en toute sérénité - GF Expertise",
+    title: "GF Expertise dans le magazine Capital : achats immobiliers en toute sérénité - GF Expertise",
     description: "GF Expertise dans le magazine Capital : interview de Frédéric Gauthier sur l'expertise indépendante avant un achat immobilier.",
     images: ["https://gf-expertise.fr/wp-content/uploads/2020/02/WIN_20191227_16_04_22_Pro-scaled.jpg"],
   },

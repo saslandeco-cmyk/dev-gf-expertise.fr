@@ -4,11 +4,11 @@ import type { Metadata } from "next";
 import { getEffectiveBodyHtml } from "@/lib/page-content";
 
 export const metadata: Metadata = {
-  title: "Expert bâtiment à CAPBRETON / HOSSEGOR – Expertise indépendante rapide - GF Expertise",
+  title: "Expert bâtiment à Capbreton / Hossegor – Expertise indépendante rapide - GF Expertise",
   description: "Expert bâtiment indépendant à Capbreton et Hossegor : fissures, humidité, malfaçons, réception de travaux. Expertise fiable et rapide.",
   alternates: { canonical: "https://gf-expertise.fr/gf-expertise-expert-technicien-en-batiment/expert-batiment-a-capbreton-hossegor-expertise-independante-rapide/" },
   openGraph: {
-    title: "Expert bâtiment à CAPBRETON / HOSSEGOR – Expertise indépendante rapide - GF Expertise",
+    title: "Expert bâtiment à Capbreton / Hossegor – Expertise indépendante rapide - GF Expertise",
     description: "Expert bâtiment indépendant à Capbreton et Hossegor : fissures, humidité, malfaçons, réception de travaux. Expertise fiable et rapide.",
     images: ["https://gf-expertise.fr/wp-content/uploads/2020/12/Capture-decran-2020-12-16-133704.png"],
     siteName: "GF Expertise",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Expert bâtiment à CAPBRETON / HOSSEGOR – Expertise indépendante rapide - GF Expertise",
+    title: "Expert bâtiment à Capbreton / Hossegor – Expertise indépendante rapide - GF Expertise",
     description: "Expert bâtiment indépendant à Capbreton et Hossegor : fissures, humidité, malfaçons, réception de travaux. Expertise fiable et rapide.",
     images: ["https://gf-expertise.fr/wp-content/uploads/2020/12/Capture-decran-2020-12-16-133704.png"],
   },

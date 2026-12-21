@@ -4,11 +4,11 @@ import type { Metadata } from "next";
 import { getEffectiveBodyHtml } from "@/lib/page-content";
 
 export const metadata: Metadata = {
-  title: "Apparition de Fissures après achat d une Maison: vice caché ? - GF Expertise",
+  title: "Apparition de fissures après achat d'une maison : vice caché ? - GF Expertise",
   description: "Fissures découvertes après l'achat d'une maison : vice caché ou non ? Étude de cas par Frédéric Gauthier, expert en bâtiment à Dax.",
   alternates: { canonical: "https://gf-expertise.fr/apparition-fissure-maison/" },
   openGraph: {
-    title: "Apparition de Fissures après achat d une Maison: vice caché ? - GF Expertise",
+    title: "Apparition de fissures après achat d'une maison : vice caché ? - GF Expertise",
     description: "Fissures découvertes après l'achat d'une maison : vice caché ou non ? Étude de cas par Frédéric Gauthier, expert en bâtiment à Dax.",
     images: ["https://gf-expertise.fr/wp-content/uploads/2020/12/fissure-maison-individuelle.jpg"],
     siteName: "GF Expertise",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Apparition de Fissures après achat d une Maison: vice caché ? - GF Expertise",
+    title: "Apparition de fissures après achat d'une maison : vice caché ? - GF Expertise",
     description: "Fissures découvertes après l'achat d'une maison : vice caché ou non ? Étude de cas par Frédéric Gauthier, expert en bâtiment à Dax.",
     images: ["https://gf-expertise.fr/wp-content/uploads/2020/12/fissure-maison-individuelle.jpg"],
   },

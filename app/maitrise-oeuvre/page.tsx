@@ -4,11 +4,11 @@ import type { Metadata } from "next";
 import { getEffectiveBodyHtml } from "@/lib/page-content";
 
 export const metadata: Metadata = {
-  title: "Maitrise d’œuvre à Bayonne - Dax :  Côte Basque - Landes - GF Expertise",
+  title: "Maîtrise d’œuvre à Bayonne, Dax, Côte Basque et Landes - GF Expertise",
   description: "Maîtrise d'œuvre à Bayonne, Dax, Côte Basque et Landes : assistance complète pour vos travaux de construction ou de rénovation.",
   alternates: { canonical: "https://gf-expertise.fr/maitrise-oeuvre/" },
   openGraph: {
-    title: "Maitrise d’œuvre à Bayonne - Dax :  Côte Basque - Landes - GF Expertise",
+    title: "Maîtrise d’œuvre à Bayonne, Dax, Côte Basque et Landes - GF Expertise",
     description: "Maîtrise d'œuvre à Bayonne, Dax, Côte Basque et Landes : assistance complète pour vos travaux de construction ou de rénovation.",
     images: ["https://gf-expertise.fr/wp-content/uploads/2022/03/Maitrise-doeuvre-Landes-Pays-Basques.jpg"],
     siteName: "GF Expertise",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Maitrise d’œuvre à Bayonne - Dax :  Côte Basque - Landes - GF Expertise",
+    title: "Maîtrise d’œuvre à Bayonne, Dax, Côte Basque et Landes - GF Expertise",
     description: "Maîtrise d'œuvre à Bayonne, Dax, Côte Basque et Landes : assistance complète pour vos travaux de construction ou de rénovation.",
     images: ["https://gf-expertise.fr/wp-content/uploads/2022/03/Maitrise-doeuvre-Landes-Pays-Basques.jpg"],
   },
