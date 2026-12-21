@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { getEffectiveBodyHtml } from "@/lib/page-content";
 import RecaptchaV3 from "@/components/RecaptchaV3";
 import TrustindexLoader from "@/components/TrustindexLoader";
+import YouTubeFacade from "@/components/YouTubeFacade";
 
 export const metadata: Metadata = {
   title: "GF Expertise - Expert en Bâtiment Landes et Pays Basque",
@@ -42,7 +43,7 @@ export default async function Page() {
       <link
         rel="preload"
         as="image"
-        href="/wp-content/uploads/2026/01/expertenbatimentlandespaybasque.png"
+        href="/wp-content/uploads/2026/01/expertenbatimentlandespaybasque.webp"
         fetchPriority="high"
       />
       <div dangerouslySetInnerHTML={{ __html: headHtml }} />
@@ -54,6 +55,7 @@ export default async function Page() {
           <script> tag exactly where the widget should render. */}
       <TrustindexLoader />
       <RecaptchaV3 />
+      <YouTubeFacade />
     </>
   );
 }
