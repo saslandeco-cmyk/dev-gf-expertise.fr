@@ -57,7 +57,7 @@ export async function POST(request: Request) {
     try {
       const resend = new Resend(process.env.RESEND_API_KEY);
       await resend.emails.send({
-        from: "GF Expertise <onboarding@resend.dev>",
+        from: "GF Expertise <contact@gf-expertise.fr>",
         to: NOTIFY_TO,
         replyTo: email,
         subject: `Nouvelle demande de contact - ${firstName} ${lastName}`,
@@ -73,9 +73,12 @@ export async function POST(request: Request) {
           .filter(Boolean)
           .join("\n"),
       });
-    } catch {
+    } catch (err) {
       // The submission is already saved in the database - a failed
       // notification email shouldn't block the visitor's confirmation.
+      // Logged (not swallowed silently) so a misconfigured sender/domain
+      // shows up in Vercel's function logs instead of just going unnoticed.
+      console.error("Failed to send contact notification email:", err);
     }
   }
 
