@@ -1,16 +1,15 @@
 import type { NextConfig } from "next";
 
-// Content-Security-Policy, Report-Only for now (see comment below). Origins
-// were inventoried from what this site actually loads as resources (not
-// plain <a href> links to news articles etc, which CSP doesn't govern):
-// GTM/Ads, Trustindex's live reviews widget (homepage only), Google Maps,
-// YouTube embeds, Google Fonts, and Vercel Blob (admin-uploaded images).
-// Verified against real browser reports (Playwright, securitypolicyviolation
-// events) on "/", "/contact/", and "/foire-aux-questions/" - not just guessed
-// from reading the markup. 'unsafe-eval' is dev-only: React's dev-mode error
+// Content-Security-Policy - enforcing (switched from Report-Only once the
+// allowlist below had been live and validated against every feature that
+// loads a third-party resource: GTM/Ads, Trustindex's live reviews widget,
+// reCAPTCHA v3, Google Maps, YouTube embeds, Google Fonts, and Vercel Blob
+// (admin-uploaded images). Verified against real browser reports
+// (Playwright, securitypolicyviolation events), not just guessed from
+// reading the markup. 'unsafe-eval' is dev-only: React's dev-mode error
 // reconstruction needs it, production doesn't (same as Next's own CSP guide).
 const isDev = process.env.NODE_ENV === "development";
-const cspReportOnlyHeader = [
+const cspHeader = [
   "default-src 'self'",
   // 'unsafe-inline' here (not nonces) is deliberate: nonces require every
   // page to be dynamically rendered (Next's own CSP guide is explicit about
@@ -21,13 +20,16 @@ const cspReportOnlyHeader = [
   // cdn.trustindex.io: the reviews widget loads a preset stylesheet from
   // its own CDN rather than inlining it.
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.trustindex.io",
-  "img-src 'self' data: blob: https://cdn.trustindex.io https://lh3.googleusercontent.com https://maps.gstatic.com https://maps.googleapis.com https://i.ytimg.com https://*.public.blob.vercel-storage.com",
+  // https://ad.doubleclick.net: GTM's ad-conversion tracking pixel (fires
+  // on every page) - discovered only once enforcement actually blocked it,
+  // distinct from the already-allowed googleads.g.doubleclick.net.
+  "img-src 'self' data: blob: https://cdn.trustindex.io https://lh3.googleusercontent.com https://maps.gstatic.com https://maps.googleapis.com https://i.ytimg.com https://*.public.blob.vercel-storage.com https://ad.doubleclick.net",
   // cdn.trustindex.io: the widget also serves its own webfonts (Poppins)
   // rather than going through Google Fonts.
   "font-src 'self' https://fonts.gstatic.com https://cdn.trustindex.io",
   "frame-src https://www.youtube.com https://www.google.com https://maps.google.com",
   // https://www.google.com: reCAPTCHA v3's background scoring requests.
-  "connect-src 'self' https://cdn.trustindex.io https://www.google.com https://maps.googleapis.com https://www.google-analytics.com https://*.analytics.google.com https://googleads.g.doubleclick.net",
+  "connect-src 'self' https://cdn.trustindex.io https://www.google.com https://maps.googleapis.com https://www.google-analytics.com https://*.analytics.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -43,13 +45,7 @@ const nextConfig: NextConfig = {
         // Baseline hardening headers, site-wide.
         source: "/:path*",
         headers: [
-          // Report-only: the browser evaluates this policy and sends
-          // violation reports (visible in devtools' console/network tab)
-          // without ever actually blocking anything - safe to ship, meant
-          // to surface any origin missing from the allowlist above before
-          // this is ever switched to the enforcing `Content-Security-Policy`
-          // header.
-          { key: "Content-Security-Policy-Report-Only", value: cspReportOnlyHeader },
+          { key: "Content-Security-Policy", value: cspHeader },
           // Stops the site being framed by other origins (clickjacking).
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           // Blocks MIME-sniffing a response into an unintended content type.
