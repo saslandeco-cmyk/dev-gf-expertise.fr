@@ -2,12 +2,12 @@ import type { NextConfig } from "next";
 
 // Content-Security-Policy - enforcing (switched from Report-Only once the
 // allowlist below had been live and validated against every feature that
-// loads a third-party resource: GTM/Ads, Trustindex's live reviews widget,
-// reCAPTCHA v3, Google Maps, YouTube embeds, Google Fonts, and Vercel Blob
-// (admin-uploaded images). Verified against real browser reports
-// (Playwright, securitypolicyviolation events), not just guessed from
-// reading the markup. 'unsafe-eval' is dev-only: React's dev-mode error
-// reconstruction needs it, production doesn't (same as Next's own CSP guide).
+// loads a third-party resource: GTM/Ads, reCAPTCHA v3, Google Maps, YouTube
+// embeds, Google Fonts, and Vercel Blob (admin-uploaded images). Verified
+// against real browser reports (Playwright, securitypolicyviolation
+// events), not just guessed from reading the markup. 'unsafe-eval' is
+// dev-only: React's dev-mode error reconstruction needs it, production
+// doesn't (same as Next's own CSP guide).
 const isDev = process.env.NODE_ENV === "development";
 const cspHeader = [
   "default-src 'self'",
@@ -16,20 +16,16 @@ const cspHeader = [
   // this), which would drop the static prerendering all 44 migrated pages
   // currently get. This still meaningfully narrows which *origins* can run,
   // even though it can't stop an inline-script-based XSS on its own.
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://cdn.trustindex.io https://maps.googleapis.com https://googleads.g.doubleclick.net https://static.doubleclick.net`,
-  // cdn.trustindex.io: the reviews widget loads a preset stylesheet from
-  // its own CDN rather than inlining it.
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.trustindex.io",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.google.com https://www.gstatic.com https://maps.googleapis.com https://googleads.g.doubleclick.net https://static.doubleclick.net`,
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   // https://ad.doubleclick.net: GTM's ad-conversion tracking pixel (fires
   // on every page) - discovered only once enforcement actually blocked it,
   // distinct from the already-allowed googleads.g.doubleclick.net.
-  "img-src 'self' data: blob: https://cdn.trustindex.io https://lh3.googleusercontent.com https://maps.gstatic.com https://maps.googleapis.com https://i.ytimg.com https://*.public.blob.vercel-storage.com https://ad.doubleclick.net",
-  // cdn.trustindex.io: the widget also serves its own webfonts (Poppins)
-  // rather than going through Google Fonts.
-  "font-src 'self' https://fonts.gstatic.com https://cdn.trustindex.io",
+  "img-src 'self' data: blob: https://lh3.googleusercontent.com https://maps.gstatic.com https://maps.googleapis.com https://i.ytimg.com https://*.public.blob.vercel-storage.com https://ad.doubleclick.net",
+  "font-src 'self' https://fonts.gstatic.com",
   "frame-src https://www.youtube.com https://www.google.com https://maps.google.com",
   // https://www.google.com: reCAPTCHA v3's background scoring requests.
-  "connect-src 'self' https://cdn.trustindex.io https://www.google.com https://maps.googleapis.com https://www.google-analytics.com https://*.analytics.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net",
+  "connect-src 'self' https://www.google.com https://maps.googleapis.com https://www.google-analytics.com https://*.analytics.google.com https://googleads.g.doubleclick.net https://ad.doubleclick.net",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
